@@ -15,6 +15,8 @@ var length = 3
 
 func _ready() -> void:
 	$Head.tile_size = tile_size
+	$Head.refresh()
+	$Head.visible = true
 	$MoveTimer.wait_time = move_time
 	$MoveTimer.start()
 
@@ -26,6 +28,7 @@ func _on_move_timer_timeout() -> void:
 		scene.position = head_pos
 		tails.append(scene)
 		scene.time_left = length
+		scene.scale = Vector2.ONE * tile_size/64
 		add_child(scene)
 		var new: Array[Tail] = []
 		for tail in tails:
