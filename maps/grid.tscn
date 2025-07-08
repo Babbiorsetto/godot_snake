@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://chw1qxgdegtw6"]
+
+[ext_resource type="PackedScene" uid="uid://dlcyphro8aqbq" path="res://characters/head.tscn" id="1_cnps1"]
+[ext_resource type="Script" uid="uid://cd8r8m62ud45h" path="res://maps/grid.gd" id="1_gnwkd"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gnwkd"]
+normal = Vector2(1, 0)
+distance = -272.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lydx0"]
+normal = Vector2(-1, 0)
+distance = -272.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2gd"]
+normal = Vector2(0, 1)
+distance = -272.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0qncc"]
+distance = -272.0
+
+[node name="Grid" type="Node2D"]
+script = ExtResource("1_gnwkd")
+move_time = 0.3
+
+[node name="Head" parent="." instance=ExtResource("1_cnps1")]
+position = Vector2(256, 256)
+
+[node name="MoveTimer" type="Timer" parent="."]
+
+[node name="WorldBoundary" type="Area2D" parent="."]
+position = Vector2(256, 256)
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBoundary"]
+shape = SubResource("WorldBoundaryShape2D_gnwkd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldBoundary"]
+shape = SubResource("WorldBoundaryShape2D_lydx0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBoundary"]
+shape = SubResource("WorldBoundaryShape2D_yv2gd")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBoundary"]
+shape = SubResource("WorldBoundaryShape2D_0qncc")
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
