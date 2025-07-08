@@ -1,6 +1,6 @@
 extends Node2D
 
-@export_range(0,1,.01) var move_time = .2
+@export_range(0.001,.5,.001) var move_time = .2
 @export var tile_size = 64
 @export var tail_scene: PackedScene
 @export var fruit_scene: PackedScene
