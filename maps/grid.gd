@@ -3,6 +3,7 @@ extends Node2D
 @export_range(0,1,.01) var move_time = .2
 @export var tile_size = 64
 @export var tail_scene: PackedScene
+@export var fruit_scene: PackedScene
 var inputs = {
 	"ui_right": Vector2.RIGHT,
 	"ui_left": Vector2.LEFT,
@@ -47,3 +48,12 @@ func _on_fruit_eaten() -> void:
 	length += 1
 	for tail in tails:
 		tail.untick()
+	call_deferred("spawn_fruit")
+
+func spawn_fruit():
+	var spawn = randi_range(0,63)
+	var pos = Vector2(spawn / 8 * 64, spawn % 8 * 64)
+	var scene = fruit_scene.instantiate()
+	scene.eaten.connect(_on_fruit_eaten)
+	scene.position = pos
+	add_child(scene)

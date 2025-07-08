@@ -7,6 +7,8 @@
 size = Vector2(48, 48)
 
 [node name="Tail" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
 monitoring = false
 script = ExtResource("1_51ete")
 
