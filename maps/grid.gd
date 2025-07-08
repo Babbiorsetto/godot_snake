@@ -38,3 +38,9 @@ func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
 			move_direction = dir
+
+
+func _on_fruit_eaten() -> void:
+	length += 1
+	for tail in tails:
+		tail.untick()

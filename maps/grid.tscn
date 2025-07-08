@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://chw1qxgdegtw6"]
+[gd_scene load_steps=9 format=3 uid="uid://chw1qxgdegtw6"]
 
 [ext_resource type="PackedScene" uid="uid://dlcyphro8aqbq" path="res://characters/head.tscn" id="1_cnps1"]
 [ext_resource type="Script" uid="uid://cd8r8m62ud45h" path="res://maps/grid.gd" id="1_gnwkd"]
 [ext_resource type="PackedScene" uid="uid://brci0yj75thn5" path="res://characters/tail.tscn" id="2_lydx0"]
+[ext_resource type="PackedScene" uid="uid://chn2tpr234ge2" path="res://characters/fruit.tscn" id="4_yv2gd"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gnwkd"]
 normal = Vector2(1, 0)
@@ -45,4 +46,16 @@ shape = SubResource("WorldBoundaryShape2D_yv2gd")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="WorldBoundary"]
 shape = SubResource("WorldBoundaryShape2D_0qncc")
 
+[node name="Fruit" parent="." instance=ExtResource("4_yv2gd")]
+position = Vector2(160, 96)
+
+[node name="Fruit3" parent="." instance=ExtResource("4_yv2gd")]
+position = Vector2(96, 352)
+
+[node name="Fruit2" parent="." instance=ExtResource("4_yv2gd")]
+position = Vector2(352, 96)
+
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="eaten" from="Fruit" to="." method="_on_fruit_eaten"]
+[connection signal="eaten" from="Fruit3" to="." method="_on_fruit_eaten"]
+[connection signal="eaten" from="Fruit2" to="." method="_on_fruit_eaten"]
