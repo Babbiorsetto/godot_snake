@@ -2,6 +2,7 @@ extends Node2D
 
 @export_range(0,1,.01) var move_time = .2
 @export var tile_size = 64
+@export var tail_scene: PackedScene
 var inputs = {
 	"ui_right": Vector2.RIGHT,
 	"ui_left": Vector2.LEFT,
@@ -9,6 +10,8 @@ var inputs = {
 	"ui_down": Vector2.DOWN
 }
 var move_direction = "ui_right"
+var tails: Array[Tail] = []
+var length = 3
 
 func _ready() -> void:
 	$Head.tile_size = tile_size
@@ -16,7 +19,20 @@ func _ready() -> void:
 	$MoveTimer.start()
 
 func _on_move_timer_timeout() -> void:
-	$Head.move(inputs[move_direction] * tile_size)
+	var head_pos = $Head.position
+	var moved = $Head.move(inputs[move_direction] * tile_size)
+	if moved:
+		var scene = tail_scene.instantiate()
+		scene.position = head_pos
+		tails.append(scene)
+		scene.time_left = length
+		add_child(scene)
+		var new: Array[Tail] = []
+		for tail in tails:
+			if not tail.will_die_if_ticked():
+				new.append(tail)
+			tail.tick()
+		tails = new
 
 func _unhandled_input(event):
 	for dir in inputs.keys():

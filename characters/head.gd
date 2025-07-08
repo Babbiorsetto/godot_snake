@@ -12,3 +12,5 @@ func move(offset: Vector2):
 	ray.force_raycast_update()
 	if not ray.is_colliding():
 		position += offset
+		return true
+	return false
