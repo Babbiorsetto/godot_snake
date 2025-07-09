@@ -5,7 +5,7 @@ extends Node2D
 @export var tail_scene: PackedScene
 @export var fruit_scene: PackedScene
 
-@onready var head = $Head
+@onready var head: Node2D = $Head
 @onready var move_timer = $MoveTimer
 
 var inputs = {
@@ -26,11 +26,28 @@ func _ready() -> void:
 
 func _on_move_timer_timeout() -> void:
 	var head_pos = head.position
+	var previous_angle = head.rotation
+	
 	var moved = head.move(inputs[move_direction] * tile_size)
 	if moved:
+		var new_angle = head.rotation
 		# Leave one piece of tail where you moved from
+		var type
+		var tail_rot
+		if new_angle == previous_angle:
+			type = 0
+			tail_rot = new_angle + PI / 2
+		else:
+			type = 1
+			var diff = new_angle - previous_angle
+			if absf(diff) > PI:
+				diff -= TAU * sign(diff)
+			if clamp(sign(diff),0,1) == 0:
+				tail_rot = new_angle - PI * 1.0/2.0
+			else:
+				tail_rot = new_angle
 		var scene = tail_scene.instantiate()
-		scene.initialize(head_pos, length, Vector2.ONE * tile_size/64)
+		scene.initialize(head_pos, length, Vector2.ONE * tile_size/64, tail_rot, type)
 		tails.append(scene)
 		add_child(scene)
 		# Update all of the tail
