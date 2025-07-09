@@ -4,6 +4,10 @@ extends Node2D
 @export var tile_size = 64
 @export var tail_scene: PackedScene
 @export var fruit_scene: PackedScene
+
+@onready var head = $Head
+@onready var move_timer = $MoveTimer
+
 var inputs = {
 	"ui_right": Vector2.RIGHT,
 	"ui_left": Vector2.LEFT,
@@ -15,22 +19,21 @@ var tails: Array[Tail] = []
 var length = 3
 
 func _ready() -> void:
-	$Head.tile_size = tile_size
-	$Head.refresh()
-	$Head.visible = true
-	$MoveTimer.wait_time = move_time
-	$MoveTimer.start()
+	head.initialize(tile_size)
+	head.visible = true
+	move_timer.wait_time = move_time
+	move_timer.start()
 
 func _on_move_timer_timeout() -> void:
-	var head_pos = $Head.position
-	var moved = $Head.move(inputs[move_direction] * tile_size)
+	var head_pos = head.position
+	var moved = head.move(inputs[move_direction] * tile_size)
 	if moved:
+		# Leave one piece of tail where you moved from
 		var scene = tail_scene.instantiate()
-		scene.position = head_pos
+		scene.initialize(head_pos, length, Vector2.ONE * tile_size/64)
 		tails.append(scene)
-		scene.time_left = length
-		scene.scale = Vector2.ONE * tile_size/64
 		add_child(scene)
+		# Update all of the tail
 		var new: Array[Tail] = []
 		for tail in tails:
 			if not tail.will_die_if_ticked():
@@ -42,7 +45,6 @@ func _unhandled_input(event):
 	for dir in inputs.keys():
 		if event.is_action_pressed(dir):
 			move_direction = dir
-
 
 func _on_fruit_eaten() -> void:
 	length += 1

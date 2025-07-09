@@ -1,14 +1,16 @@
 extends Area2D
+class_name Head
 
-var tile_size = 64
 @onready var ray = $RayCast2D
 
-func refresh():
+func initialize(tile_size: int):
 	position = position.snapped(Vector2.ONE * tile_size)
 	position = position + Vector2.ONE * tile_size/2
 	scale = Vector2.ONE * tile_size/64
 
-func move(offset: Vector2):
+## moves head if it can be moved.
+## returns whether the head moved or not 
+func move(offset: Vector2) -> bool:
 	rotation = offset.angle()
 	ray.force_raycast_update()
 	if not ray.is_colliding():
