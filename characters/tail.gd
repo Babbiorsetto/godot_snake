@@ -3,10 +3,10 @@ class_name Tail
 
 var time_left = 0
 
-func initialize(position, time_left, scale):
-	self.position = position
-	self.time_left = time_left
-	self.scale = scale
+func initialize(p_position, p_time_left, p_scale):
+	position = p_position
+	time_left = p_time_left
+	scale = p_scale
 
 func tick():
 	time_left -= 1
